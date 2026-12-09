@@ -17,17 +17,22 @@ export const metadata: Metadata = {
 export default function Carreira() {
 
   return (
-    <main className="flex flex-col items-center justify-center min-h-screen bg-gray-100 py-5 text-indigo-950">
-      <h1 className="text-4xl font-bold text-center mt-8">Carreira</h1>
-      <article className="px-4 py-6 max-w-5xl w-full">
-        <div className="lg:grid md:grid-cols-3 lg:gap-10">
-          <div className="p-4 lg:grid lg:grid-cols-2 lg:gap-10 lg:col-span-2">
+    <main className="bg-[url('/backgrounds/backgroundmaindesktop.webp')] relative flex min-h-screen flex-col items-center py-10 text-[#1e0041] overflow-hidden bg-cover bg-no-repeat bg-top-left">
+
+      <div className="absolute -left-25 top-0 size-100 inset-0 z-0 bg-[url('/backgrounds/elementdesktop.webp')] bg-no-repeat bg-cover"></div>
+      <div className="absolute -right-25 -bottom-25 z-0 size-100 bg-[url('/backgrounds/elementdesktop.webp')] bg-no-repeat bg-cover"></div>
+
+
+      <div className="relative z-10 w-full">
+        <h1 className="text-4xl font-bold text-center mt-8">Carreira</h1>
+        <article className="mx-auto w-full max-w-5xl px-4 py-6">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
             {portfolioData.career.map((item, index) => {
               return <Card key={index} role={item.role} company={item.company} period={item.period} description={item.description} bullets={item.bullets} skills={item.skills} duration={item.duration} />;
             })}
           </div>
-        </div>
-      </article>
+        </article>
+      </div>
     </main >
   );
 }
