@@ -40,7 +40,8 @@ export interface Education {
 export interface Certification {
   name: string;
   issuer: string;
-  category: 'frontend' | 'fundamentals' | 'methods';
+  category: string;
+  image: string;
 }
 
 export interface Language {
@@ -72,6 +73,21 @@ export const portfolioData = {
   },
 
   career: [
+    {
+      id: 'comunidade-cafe-bugado',
+      role: 'Desenvolvedora Front-end Voluntária',
+      company: 'Comunidade Café Bugado',
+      period: 'novembro de 2026 - Presente',
+      duration: '1 mês',
+      location: 'Remoto',
+      isCurrent: true,
+      description:
+        'Desenvolvendo soluções web com foco em React e Next.js.Contribuindo para a comunidade de desenvolvedores Café Bugado, resolvendo issues e implementando melhorias em projetos open-source.',
+      bullets: [
+        'Contribui para uma issue, onde era enviado o erro 404 duas vezes para o Sentry.',
+      ],
+      skills: ['Pensamento Crítico', 'Lógica de Programação', 'Resolução de Problemas', 'Comunicação Estratégica'],
+    },
     {
       id: 'campb',
       role: 'Assistente Administrativo',
@@ -127,59 +143,41 @@ export const portfolioData = {
 
   projects: [
     {
-      id: 'margem-lucro',
-      number: 'Projeto 1',
-      title: 'Calculadora de Margem de Lucro & Precificação',
-      headline: 'Um projeto para resolver margem de lucro',
-      description:
-        'Aplicação web interativa para comerciantes e varejistas calcularem com precisão markup, custos fixos, impostos e margem de lucro real sobre produtos. Inclui simulação de cenários e gráficos de rentabilidade.',
-      technologies: ['React', 'Sass', 'TypeScript'],
-      techniques: ['BEM', 'Component-Driven', 'Clean Code'],
-      techList: ['React', 'Sass', 'BEM', 'TypeScript', 'Vite'],
-      repoUrl: 'https://github.com/HellenCristinaP',
-      liveUrl: '#demo-margem-lucro',
-      isInteractive: true,
-    },
-    {
-      id: 'autonf-gestor',
-      number: 'Projeto 2',
-      title: 'AutoNF - Gestor de Vencimentos & Prazos Fiscais',
-      headline: 'Automação para controle e alerta de Notas Fiscais',
-      description:
-        'Inspirado na solução desenvolvida no Instituto Campb para monitoramento de NFs. Interface front-end com filtros por data, cálculo automático de juros e multas por atraso, e exportação de memorandos em formato estruturado.',
-      technologies: ['React', 'Tailwind CSS', 'TypeScript'],
-      techniques: ['Custom Hooks', 'Jest Unit Tests', 'LocalStorage'],
-      techList: ['React', 'Tailwind CSS', 'TypeScript', 'Jest', 'Date-fns'],
-      repoUrl: 'https://github.com/HellenCristinaP',
-      liveUrl: 'https://github.com/HellenCristinaP',
+      id: 'cafe-bugado-eventos',
+      number: '10/2026',
+      title: 'Café Bugado - Eventos',
+      headline: 'Comunidade Café Bugado',
+      description: 'Comunidade Café Bugado · 10/2026 — Desenvolvendo soluções para issues.',
+      technologies: [],
+      techniques: ['Contribuição em issues'],
+      techList: [],
+      repoUrl: 'https://github.com/cafebugado/eventos',
       isInteractive: false,
     },
     {
-      id: 'policlinica-agenda',
-      number: 'Projeto 3',
-      title: 'MediSchedule - Agendamento & Triagem Policlínica',
-      headline: 'Interface acessível de triagem ambulatorial',
+      id: 'previsao-do-tempo',
+      number: '10/2026',
+      title: 'Previsão do Tempo',
+      headline: 'DevClub',
       description:
-        'Portal para agendamento de consultas médicas e pré-triagem ambulatorial inspirado na experiência na Policlínica de Osasco. Desenvolvido com HTML semântico rigoroso, validação em tempo real e acessibilidade (WCAG AA).',
-      technologies: ['Next.js', 'React', 'Tailwind CSS'],
-      techniques: ['WCAG 2.1 AA', 'Responsive Grid', 'State Management'],
-      techList: ['Next.js', 'React', 'Tailwind CSS', 'Accessible UI'],
-      repoUrl: 'https://github.com/HellenCristinaP',
-      liveUrl: 'https://github.com/HellenCristinaP',
+        'DevClub · 10/2026. Aplicação hospedada no Render que informa a umidade, o clima e a temperatura atual da cidade digitada. Integra a API REST da OpenWeather usando JavaScript, lógica assíncrona e objetos JSON, e manipula o HTML para apresentar os dados. Utiliza a biblioteca .env para manter a chave da API fora do código. Inclui tratamento de erros para avisar sobre cidades ou entradas inválidas.',
+      technologies: ['JavaScript', 'OpenWeather API', 'REST API', 'JSON', 'HTML', '.env'],
+      techniques: ['Lógica assíncrona', 'Manipulação do DOM', 'Tratamento de erros'],
+      techList: ['JavaScript', 'OpenWeather API', 'REST API', 'JSON', 'HTML', '.env'],
+      repoUrl: 'https://github.com/HellenCristinaP/previsao_do_tempo',
       isInteractive: false,
     },
     {
-      id: 'devfolio-hellen',
-      number: 'Projeto 4',
-      title: 'DevFolio Hellen Cristina',
-      headline: 'Portfólio minimalista & responsivo em React',
+      id: 'recoil-todo-list',
+      number: '03/2026',
+      title: 'Recoil To-do List',
+      headline: 'EBAC',
       description:
-        'Código deste portfólio pessoal, arquitetado com React 19, Tailwind CSS v4, Motion e tipografia moderna, refletindo a paleta de cores autêntica inspirada no design da autora.',
-      technologies: ['React 19', 'Tailwind CSS', 'TypeScript'],
-      techniques: ['Responsive First', 'Motion Transitions', 'Zero Slop'],
-      techList: ['React 19', 'Tailwind CSS', 'TypeScript', 'Motion'],
-      repoUrl: 'https://github.com/HellenCristinaP',
-      liveUrl: '#',
+        'EBAC · 03/2026. Aplicação de lista de tarefas desenvolvida com React, TypeScript e Recoil. As tarefas são armazenadas no Recoil e podem ser filtradas entre pendentes e concluídas. O projeto também explora conceitos de gerenciamento de estado úteis para entender o Zustand e utiliza módulos CSS para organizar os estilos por componente.',
+      technologies: ['React', 'TypeScript', 'Recoil', 'CSS Modules'],
+      techniques: ['Gerenciamento de estado', 'Filtros de tarefas'],
+      techList: ['React', 'TypeScript', 'Recoil', 'CSS Modules'],
+      repoUrl: 'https://github.com/HellenCristinaP/recoil_todolist',
       isInteractive: false,
     },
   ] as Project[],
@@ -188,7 +186,7 @@ export const portfolioData = {
     {
       institution: 'Universidade Metropolitana de Santos (UNIMES)',
       degree: 'Curso Superior de Tecnologia (CST), Análise e Desenvolvimento de Sistemas',
-      period: 'fevereiro de 2024 - novembro de 2026',
+      period: 'fevereiro de 2024 - dezembro de 2026',
       status: 'Em andamento (Graduação)',
       description:
         'Formação superior com ênfase em fundamentos de computação, estruturas de dados, banco de dados, engenharia de software e desenvolvimento de sistemas web.',
@@ -206,13 +204,9 @@ export const portfolioData = {
   ] as Education[],
 
   certifications: [
-    { name: 'Elas+ Tech | Front-End em JavaScript', issuer: 'Elas+ Tech', category: 'frontend' },
-    { name: 'Introdução ao JavaScript', issuer: 'Cursos Certificados', category: 'frontend' },
-    { name: 'HTML Semântico', issuer: 'Especialização Web', category: 'fundamentals' },
-    { name: 'Fundamentos do CSS', issuer: 'Especialização Web', category: 'fundamentals' },
-    { name: 'O básico de Git e GitHub', issuer: 'Controle de Versão', category: 'fundamentals' },
-    { name: 'Agile Methodologies (Scrum / Kanban)', issuer: 'Competência LinkedIn', category: 'methods' },
-    { name: 'Unit Testing & Integration Testing (Jest)', issuer: 'Competência LinkedIn', category: 'methods' },
+    { name: 'HTML', issuer: 'Elas+ Tech', category: 'frontend', image: '/certificados/elas-tech-javascript.webp' },
+    { name: 'Introdução ao JavaScript', issuer: 'Sololearn', category: 'frontend', image: '/certificados/introducao-ao-javascript.webp' },
+    { name: 'JavaScript Intermediário', issuer: 'Sololearn', category: 'frontend', image: '/certificados/javascript-intermediario.webp' }
   ] as Certification[],
 
   languages: [

@@ -1,19 +1,26 @@
-import projetos from "./page";
-import { render, screen } from "@testing-library/react";
+import { render, screen } from '@testing-library/react';
+import Projetos from './page';
+import { portfolioData } from '@/utils/data/data';
 
+describe('Projetos', () => {
+  it('renders each project and its repository link', async () => {
+    render(await Projetos());
 
-jest.mock("@octokit/core")
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Projetos' })
+    ).toBeInTheDocument();
 
-describe("Projetos", () => {
+    const repositoryLinks = screen.getAllByRole('link', { name: 'Ver código' });
+    expect(repositoryLinks).toHaveLength(portfolioData.projects.length);
 
-    it("renders the page title", async () => {
-        render(await projetos());
-        const titleElement = screen.getByText("Projetos");
-        expect(titleElement).toBeInTheDocument();
+    portfolioData.projects.forEach((project, index) => {
+      const title =
+        project.title.charAt(0).toUpperCase() + project.title.slice(1);
+
+      expect(
+        screen.getByRole('heading', { level: 2, name: title })
+      ).toBeInTheDocument();
+      expect(repositoryLinks[index]).toHaveAttribute('href', project.repoUrl);
     });
-
-    it("renders the project list", async () => {
-        render(await projetos());
-        
-    });
+  });
 });

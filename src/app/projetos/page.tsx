@@ -1,3 +1,4 @@
+'use-client';
 import type { Metadata } from "next";
 import TemplateProjeto from "@/components/template/projeto";
 import { portfolioData } from "@/utils/data/data";
@@ -17,10 +18,10 @@ export const metadata: Metadata = {
 export default async function Projetos() {
 
     return (
-        <main className="flex flex-col items-center justify-center min-h-screen py-10 bg-[#faf7fd] border-t border-purple-200/60">
+        <main className="flex min-h-screen flex-col items-center bg-[#faf9fc] py-10 text-[#1e0041]">
             <h1 className="text-4xl font-bold text-center my-8">Projetos</h1>
     
-            <ul className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 lg:gap-10 px-4 sm:px-6 lg:px-8">
+            <ul className="mx-auto grid w-full max-w-6xl grid-cols-1 items-stretch gap-5 px-4 sm:px-6 md:grid-cols-2">
                 {portfolioData.projects
                     .map((projeto) => (
                         <TemplateProjeto key={projeto.id} {...projeto} />
