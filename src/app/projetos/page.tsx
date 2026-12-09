@@ -18,10 +18,11 @@ export const metadata: Metadata = {
 export default async function Projetos() {
 
     return (
-        <main className="flex min-h-screen flex-col items-center bg-[#faf9fc] py-10 text-[#1e0041]">
+        <main className="bg-[url('/backgrounds/backgroundmaindesktop.webp')] relative flex min-h-screen flex-col items-center py-10 text-[#1e0041] overflow-hidden bg-cover bg-no-repeat bg-center">
+
             <h1 className="text-4xl font-bold text-center my-8">Projetos</h1>
     
-            <ul className="mx-auto grid w-full max-w-6xl grid-cols-1 items-stretch gap-5 px-4 sm:px-6 md:grid-cols-2">
+            <ul className="mx-auto flex flex-col justify-center lg:flex-row lg:flex-wrap gap-5 w-full">
                 {portfolioData.projects
                     .map((projeto) => (
                         <TemplateProjeto key={projeto.id} {...projeto} />

@@ -17,20 +17,19 @@ export const metadata: Metadata = {
 export default function Carreira() {
 
   return (
-    <main className="relative flex min-h-screen flex-col items-center bg-[#faf9fc] py-10 text-[#1e0041]">
+    <main className="bg-[url('/backgrounds/backgroundmaindesktop.webp')] relative flex min-h-screen flex-col items-center py-10 text-[#1e0041] overflow-hidden bg-cover bg-no-repeat bg-top-left">
 
-      <div className="absolute inset-0 z-0 bg-[url('/elementdesktop.webp')]"></div>
-      <div className="hidden"></div>
-      <div className="hidden"></div>
-      <div className="hidden"></div>
+      <div className="absolute -left-25 top-0 size-100 inset-0 z-0 bg-[url('/backgrounds/elementdesktop.webp')] bg-no-repeat bg-cover"></div>
+      <div className="absolute -right-25 -bottom-25 z-0 size-100 bg-[url('/backgrounds/elementdesktop.webp')] bg-no-repeat bg-cover"></div>
+
 
       <div className="relative z-10 w-full">
         <h1 className="text-4xl font-bold text-center mt-8">Carreira</h1>
         <article className="mx-auto w-full max-w-5xl px-4 py-6">
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-              {portfolioData.career.map((item, index) => {
-                return <Card key={index} role={item.role} company={item.company} period={item.period} description={item.description} bullets={item.bullets} skills={item.skills} duration={item.duration} />;
-              })}
+            {portfolioData.career.map((item, index) => {
+              return <Card key={index} role={item.role} company={item.company} period={item.period} description={item.description} bullets={item.bullets} skills={item.skills} duration={item.duration} />;
+            })}
           </div>
         </article>
       </div>

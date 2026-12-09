@@ -58,7 +58,7 @@ export default function Menu() {
                     </Link>
                 </li>
                 <li>
-                    <Link href="/contato" onClick={() => setIsMenuOpen(false)} className={`hover:text-gray-400 ${pathname === '/contato' ? 'text-blue-500' : 'text-white'}`}>
+                    <Link href="/contato" onClick={() => setIsMenuOpen(false)} className={`hover:text-gray-400 ${pathname === '/contato' ? 'text-yellow-300' : 'text-white'}`}>
                         Contato
                     </Link>
                 </li>
