@@ -4,15 +4,22 @@ import type { Project } from "@/utils/data/data";
 export default function ProjetosPage(projeto: Project) {
 
     return (
-        <li className="flex flex-col items-center text-center space-y-3 border border-purple-900 bg-purple-50 rounded-2xl shadow-md hover:shadow-lg transition-shadow duration-300 h-max overflow-hidden">
-            <h2 className="text-base sm:text-lg font-semibold text-[#1b073a] hover:text-purple-700 p-4">{projeto.title.charAt(0).toUpperCase() + projeto.title.slice(1)}</h2>
-            <p className="text-xs sm:text-sm text-[#46355d] leading-relaxed max-w-md py-1 px-4">{projeto.description}</p>
+        <li className="flex h-full flex-col overflow-hidden rounded-md border border-[#e5deeb] border-l-2 border-l-[#d9c46c] bg-white text-left shadow-sm">
+            <span aria-hidden="true" className="hidden" />
+            <div className="flex w-full flex-col items-start gap-3 px-6 pt-6">
+                <h2 className="text-lg font-bold tracking-tight text-[#1e0041] sm:text-xl">{projeto.title.charAt(0).toUpperCase() + projeto.title.slice(1)}</h2>
+                <div className="flex flex-wrap items-center gap-2">
+                    <h3 className="text-sm font-medium text-[#46355d] sm:text-base">{projeto.headline}</h3>
+                    <span className="rounded-md border border-[#e8dcae] bg-[#fffdf5] px-2.5 py-1 text-xs font-medium tracking-wide text-[#5b4b17]">{projeto.number}</span>
+                </div>
+            </div>
+            <p className="block max-w-md px-6 py-5 text-left text-sm leading-relaxed text-[#46355d] sm:text-base">{projeto.description}</p>
             {projeto.techniques && (
-                <ul className="flex flex-wrap mt-2 px-5">
+                <ul className="mx-6 flex flex-wrap justify-start gap-2">
                     {projeto.techniques.map((technique, index) => (
                         <li
                             key={index}
-                            className="bg-[#46355d] text-purple-50 rounded-full px-3 py-1 text-sm mr-2 mb-2"
+                            className="rounded-md bg-[#f4f1f8] px-3 py-1 text-sm text-[#46355d]"
                         >
                             {technique}
                         </li>
@@ -21,11 +28,11 @@ export default function ProjetosPage(projeto: Project) {
             )}
 
             {projeto.technologies && (
-                <ul className="flex flex-wrap mt-2 px-5">
+                <ul className="mx-6 mt-2 flex flex-wrap justify-start gap-2">
                     {projeto.technologies.map((technology, index) => (
                         <li
                             key={index}
-                            className="bg-[#46355d] text-purple-50 rounded-full px-3 py-1 text-sm mr-2 mb-2"
+                            className="rounded-md bg-[#f4f1f8] px-3 py-1 text-sm text-[#46355d]"
                         >
                             {technology}
                         </li>
@@ -33,14 +40,14 @@ export default function ProjetosPage(projeto: Project) {
                 </ul>
             )}
 
-            <div className="bg-[#1c083c] text-white flex items-center justify-around py-2 px-2 text-sm font-bold tracking-wide  w-full">
+            <div className="mt-auto flex w-full items-center justify-start gap-2 border-t border-[#e5deeb] bg-[#faf9fc] px-6 py-3 text-sm font-semibold tracking-wide text-[#1e0041]">
 
                 {projeto.liveUrl && (
                     <Link
                         href={projeto.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-purple-100 hover:text-[#facc15] transition-colors py-2 px-3 hover:bg-white/5"
+                        className="inline-flex items-center gap-1.5 rounded-md px-3 py-2 text-[#1e0041] transition-colors hover:bg-[#f1edf6] hover:text-[#5b4b17] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d9c46c]"
                     >
                         Ver online
                     </Link>
@@ -50,7 +57,7 @@ export default function ProjetosPage(projeto: Project) {
                     href={projeto.repoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-purple-100 hover:text-[#facc15] transition-colors py-2 px-3 hover:bg-white/5"
+                    className="inline-flex items-center gap-1.5 rounded-md px-3 py-2 text-[#1e0041] transition-colors hover:bg-[#f1edf6] hover:text-[#5b4b17] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d9c46c]"
                 >
                     Ver código
                 </Link>

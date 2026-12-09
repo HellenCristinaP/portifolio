@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Rochester, IBM_Plex_Serif } from "next/font/google";
+import { Rouge_Script, Geist_Mono,Google_Sans_Flex } from "next/font/google";
 import "./globals.css";
 import Menu from "@/components/menu/menu";
 import Link from "next/link";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+const rougeScript = Rouge_Script({
+  variable: "--font-rouge-script",
+  weight: "400",
+  style: "normal",
 });
 
 const geistMono = Geist_Mono({
@@ -14,14 +15,8 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const rochester = Rochester({
-  variable: "--font-Rochester",
-  weight: "400",
-  style: "normal",
-});
-
-const ibmPlexSerif = IBM_Plex_Serif({
-  variable: "--font-ibm-plex-serif",
+const GoogleSansFlex = Google_Sans_Flex({
+  variable: "--font-google-sans-flex",
   weight: "400",
   style: "normal",
 });
@@ -93,7 +88,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="pt-BR"
-      className={`${geistSans.variable} ${geistMono.variable} ${rochester.variable} ${ibmPlexSerif.variable} h-full antialiased`}
+      className={`${rougeScript.variable} ${geistMono.variable} ${GoogleSansFlex.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <Menu />

@@ -3,14 +3,14 @@ import type { Experience } from "@/utils/data/data";
 export default function Card({ role, company, period, description, bullets, skills, duration } : Experience) {
 
   return (
-    <section className="bg-indigo-100 border border-gray-300 rounded-lg p-6 shadow-md max-w-md mx-auto mt-8">
-      <h2 className="text-2xl font-bold mb-4">{role}</h2>
-      <h3 className="text-xl font-semibold mb-2">{company}</h3>
-      <p className="text-gray-600 mb-4">{period}</p>
-      <p className="text-gray-600 mb-4">{duration}</p>
-      <p className="text-gray-800 text-center max-w-lg">{description}</p>
+    <section className="mx-auto mt-8 flex h-full w-full max-w-md flex-col rounded-md border border-[#e5deeb] border-l-2 border-l-[#d9c46c] bg-white p-6 text-left shadow-sm">
+      <h2 className="mb-4 text-2xl font-bold text-[#1e0041]">{role}</h2>
+      <h3 className="mb-2 text-xl font-semibold text-[#46355d]">{company}</h3>
+      <p className="mb-4 text-[#62596c]">{period}</p>
+      <p className="mb-4 text-[#62596c]">{duration}</p>
+      <p className="max-w-lg text-[#3f3948]">{description}</p>
       {bullets && (
-        <ul className="list-disc list-inside text-gray-700 mt-4">
+        <ul className="mt-4 list-inside list-disc text-[#46355d]">
           {bullets.map((bullet, index) => (
             <li key={index} className="mb-2">
               {bullet}
@@ -20,10 +20,10 @@ export default function Card({ role, company, period, description, bullets, skil
       )}
       {skills && (
         <div className="mt-4">
-          <h4 className="text-lg font-semibold mb-2">Skills:</h4>
+          <h3 className="text-lg font-semibold mb-2">Skills:</h3>
           <ul className="flex flex-wrap gap-2">
             {skills.map((skill, index) => (
-              <li key={index} className="bg-indigo-200 text-indigo-800 px-3 py-1 rounded-full text-sm">
+              <li key={index} className="rounded-md bg-[#f4f1f8] px-3 py-1 text-sm text-[#46355d]">
                 {skill}
               </li>
             ))}
